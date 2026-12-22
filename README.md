@@ -30,4 +30,4 @@ npm run preview
 
 ## 文章缩略图
 
-文章列表在标题左侧显示缩略图，图片位于 `public/images/`，并按首页文章顺序使用 `1.png`、`2.png`、`3.jpeg`、`4.jpg`。正文行距略微加宽。设计参考 [hexo-theme-casual](https://github.com/littlewin-wang/hexo-theme-casual)，许可声明见 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md)。
+文章列表在标题左侧显示缩略图，图片位于 `public/images/`：现有文章使用 `1.png` 至 `4.jpg`，写作指南使用 `5.jpg`。正文行距略微加宽。设计参考 [hexo-theme-casual](https://github.com/littlewin-wang/hexo-theme-casual)，许可声明见 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md)。

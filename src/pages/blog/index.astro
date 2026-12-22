@@ -3,7 +3,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const posts = [
-  { category: '使用指南', date: '2026.12.22', title: '如何写文章并发布到博客', excerpt: '从新建 Markdown 文章、添加缩略图，到推送 GitHub 自动部署，按步骤完成博客发布。', href: `${base}blog/how-to-write-and-publish/`, image: '', number: '05' },
+  { category: '使用指南', date: '2026.12.22', title: '如何写文章并发布到博客', excerpt: '从新建 Markdown 文章、添加缩略图，到推送 GitHub 自动部署，按步骤完成博客发布。', href: `${base}blog/how-to-write-and-publish/`, image: `${base}images/5.jpg`, number: '05' },
   { category: '软件与工具', date: '2026.12.18', title: 'MovieClaw｜一体化 AI 自托管影音服务器', excerpt: '一个整合播放、订阅、索引、字幕、元数据刮削和 AI 管理能力的自托管媒体平台。', href: `${base}blog/movieclaw-intro/`, image: `${base}images/1.png`, number: '04' },
   { category: '生活手记', date: '2026.12.18', title: '给忙碌的日子留一小块空白', excerpt: '不是每段时间都需要被安排。偶尔慢下来，看看窗边的光，听一首完整的歌，也是一种认真生活。', href: `${base}blog/leave-some-space/`, image: `${base}images/2.png`, number: '01' },
   { category: '阅读笔记', date: '2026.12.10', title: '读书，是一次安静的远行', excerpt: '合上书页的时候，房间还是原来的房间，但心里好像多了一扇窗。', href: `${base}blog/a-quiet-journey/`, image: `${base}images/3.jpeg`, number: '02' },
