@@ -3,10 +3,10 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const posts = [
-  { category: '软件与工具', date: '2026.12.18', title: 'MovieClaw｜一体化 AI 自托管影音服务器', excerpt: '一个整合播放、订阅、索引、字幕、元数据刮削和 AI 管理能力的自托管媒体平台。', href: `${base}blog/movieclaw-intro/`, number: '04' },
-  { category: '生活手记', date: '2026.12.18', title: '给忙碌的日子留一小块空白', excerpt: '不是每段时间都需要被安排。偶尔慢下来，看看窗边的光，听一首完整的歌，也是一种认真生活。', href: `${base}blog/leave-some-space/`, number: '01' },
-  { category: '阅读笔记', date: '2026.12.10', title: '读书，是一次安静的远行', excerpt: '合上书页的时候，房间还是原来的房间，但心里好像多了一扇窗。', href: `${base}blog/a-quiet-journey/`, number: '02' },
-  { category: '代码与创造', date: '2026.12.02', title: '从一个小小的网站开始', excerpt: '把想法变成页面的过程很奇妙：先有一点好奇，再有一点耐心，最后就有了可以分享的东西。', href: `${base}blog/make-something-small/`, number: '03' },
+  { category: '软件与工具', date: '2026.12.18', title: 'MovieClaw｜一体化 AI 自托管影音服务器', excerpt: '一个整合播放、订阅、索引、字幕、元数据刮削和 AI 管理能力的自托管媒体平台。', href: `${base}blog/movieclaw-intro/`, image: `${base}images/1.png`, number: '04' },
+  { category: '生活手记', date: '2026.12.18', title: '给忙碌的日子留一小块空白', excerpt: '不是每段时间都需要被安排。偶尔慢下来，看看窗边的光，听一首完整的歌，也是一种认真生活。', href: `${base}blog/leave-some-space/`, image: `${base}images/2.png`, number: '01' },
+  { category: '阅读笔记', date: '2026.12.10', title: '读书，是一次安静的远行', excerpt: '合上书页的时候，房间还是原来的房间，但心里好像多了一扇窗。', href: `${base}blog/a-quiet-journey/`, image: `${base}images/3.jpeg`, number: '02' },
+  { category: '代码与创造', date: '2026.12.02', title: '从一个小小的网站开始', excerpt: '把想法变成页面的过程很奇妙：先有一点好奇，再有一点耐心，最后就有了可以分享的东西。', href: `${base}blog/make-something-small/`, image: `${base}images/4.jpg`, number: '03' },
 ];
 ---
 
@@ -17,11 +17,18 @@ const posts = [
     <p class="lead">把路过心里的念头，一篇一篇收好。</p>
     <div class="post-list">
       {posts.map((post) => (
-        <article class="post-card">
-          <div class="meta"><span>{post.category}</span><time>{post.date}</time></div>
-          <h2><a href={post.href}>{post.title}</a></h2>
-          <p>{post.excerpt}</p>
-          <a class="read-link" href={post.href}>继续阅读 <span aria-hidden="true">↗</span></a>
+        <article class:list={['post-card', { 'has-thumbnail': post.image }]}>
+          {post.image && (
+            <a class="post-thumbnail" href={post.href} aria-label={`阅读：${post.title}`}>
+              <img src={post.image} alt="" loading="lazy" />
+            </a>
+          )}
+          <div class="post-details">
+            <div class="meta"><span>{post.category}</span><time>{post.date}</time></div>
+            <h2><a href={post.href}>{post.title}</a></h2>
+            <p>{post.excerpt}</p>
+            <a class="read-link" href={post.href}>继续阅读 <span aria-hidden="true">↗</span></a>
+          </div>
           <span class="number">{post.number}</span>
         </article>
       ))}
@@ -35,12 +42,21 @@ const posts = [
   h1 { margin: 0; font-size: 46px; font-weight: 500; }
   .lead { margin: 15px 0 42px; color: var(--muted); font-size: 14px; }
   .post-card { position: relative; padding: 26px 52px 25px 0; border-top: 1px solid var(--line); }
+  .post-card.has-thumbnail { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 20px; padding: 24px 40px 24px 0; }
+  .post-thumbnail { display: block; overflow: hidden; aspect-ratio: 4 / 3; background: #eeece4; }
+  .post-thumbnail img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+  .post-thumbnail:hover img { transform: scale(1.04); }
+  .post-details { min-width: 0; }
   .meta { display: flex; gap: 18px; color: var(--muted); font: 10px system-ui, sans-serif; }
   .meta span { color: var(--accent); }
   h2 { margin: 12px 0 8px; font-size: 21px; font-weight: 500; }
   h2 a:hover { color: var(--accent); }
-  .post-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.9; }
+  .post-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 2; }
   .read-link { display: inline-block; margin-top: 14px; font: 11px system-ui, sans-serif; }
   .read-link span { margin-left: 8px; color: var(--accent); }
   .number { position: absolute; top: 25px; right: 4px; color: #b6b8ae; font: 14px Georgia, serif; }
+  @media (max-width: 600px) {
+    .post-card.has-thumbnail { grid-template-columns: minmax(90px, 28%) minmax(0, 1fr); gap: 12px; padding-right: 28px; }
+    .post-thumbnail { aspect-ratio: 1; }
+  }
 </style>
