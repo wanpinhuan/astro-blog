@@ -1,0 +1,33 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout title="关于" description="关于这个小小博客，以及正在这里写字的我。">
+  <section class="about-page">
+    <p class="eyebrow">A LITTLE ABOUT ME</p>
+    <h1>你好，欢迎认识我。</h1>
+    <div class="about-note">
+      <span class="note-mark" aria-hidden="true">慢</span>
+      <div>
+        <p>我是一个喜欢观察、阅读，也喜欢把新想法做出来的人。</p>
+        <p>这个博客是我的小小练习场：记录生活里的细节，整理读书时的收获，也分享学习代码的过程。希望它能慢慢长成一个舒服的角落。</p>
+        <p>谢谢你路过这里。愿我们都能在自己的节奏里，写下喜欢的故事。</p>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .about-page { max-width: 700px; min-height: 430px; margin: 0 auto; padding-top: 94px; }
+  .eyebrow { margin: 0 0 14px; color: var(--accent); font: 11px system-ui, sans-serif; letter-spacing: .16em; }
+  h1 { margin: 0; font-size: clamp(32px, 5vw, 48px); font-weight: 500; }
+  .about-note { display: grid; grid-template-columns: 100px 1fr; gap: 35px; align-items: start; margin-top: 44px; padding: 32px; background: var(--paper); }
+  .note-mark { display: grid; width: 82px; height: 82px; place-items: center; border: 1px solid #e8c9bc; border-radius: 50%; color: var(--accent); font-size: 42px; }
+  .about-note p { margin: 0 0 18px; color: #626c64; font-size: 14px; line-height: 2.1; }
+  .about-note p:last-child { margin-bottom: 0; }
+  @media (max-width: 600px) {
+    .about-page { padding-top: 70px; }
+    .about-note { grid-template-columns: 1fr; gap: 24px; padding: 24px; }
+    .note-mark { width: 64px; height: 64px; font-size: 32px; }
+  }
+</style>

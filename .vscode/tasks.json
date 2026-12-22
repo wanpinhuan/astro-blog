@@ -1,0 +1,30 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Check Git and Node",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/c",
+				"where git && where node && where npm"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Inspect Git and Node",
+			"type": "shell",
+			"command": "Get-Command git,node,npm -ErrorAction SilentlyContinue | Format-Table Name,Source; Test-Path 'C:\\Program Files\\nodejs\\npm.cmd'; git status --short --branch",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Locate Git and Node",
+			"type": "shell",
+			"command": "@('C:\\Program Files\\Git\\cmd\\git.exe','C:\\Program Files\\Git\\bin\\git.exe','C:\\Program Files (x86)\\Git\\cmd\\git.exe','C:\\Program Files\\nodejs\\node.exe','C:\\Program Files\\nodejs\\npm.cmd') | ForEach-Object { \"$_ : $(Test-Path $_)\" }",
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}

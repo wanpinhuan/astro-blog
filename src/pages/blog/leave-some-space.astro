@@ -1,0 +1,29 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+---
+
+<SiteLayout title="给忙碌的日子留一小块空白">
+  <article class="article">
+    <a class="back" href={`${import.meta.env.BASE_URL}blog/`}>← 返回文章列表</a>
+    <p class="eyebrow">生活手记 · 2026.12.18</p>
+    <h1>给忙碌的日子留一小块空白</h1>
+    <p class="dek">有些时刻，不必被安排得满满当当。</p>
+    <div class="article-body">
+      <p>前些天，我把日历上一个空出来的晚上填满了。后来又把它删掉，决定什么也不做。</p>
+      <p>那天傍晚，窗边的光慢慢变成暖色。我泡了一杯茶，没有同时打开电脑，也没有急着找点什么来听。只是坐着，看天色一点一点暗下来。</p>
+      <p>原来空白不是浪费。它像句子里的停顿，让前后的内容都更清楚。我们的日子也是这样，留一点空，才听得见心里真正的声音。</p>
+      <p>所以，试着给自己留一小块空白吧。不用很大，一个晚上、一段散步，或是认真吃完的一顿饭，都可以。</p>
+    </div>
+    <p class="closing">愿你有不赶路的时刻。</p>
+  </article>
+</SiteLayout>
+
+<style>
+  .article { max-width: 680px; margin: 0 auto; padding-top: 54px; }
+  .back { color: var(--muted); font: 11px system-ui, sans-serif; }
+  .eyebrow { margin: 52px 0 13px; color: var(--accent); font: 11px system-ui, sans-serif; letter-spacing: .08em; }
+  h1 { margin: 0; font-size: clamp(30px, 5vw, 42px); font-weight: 500; line-height: 1.5; }
+  .dek { margin: 14px 0 35px; color: var(--muted); font-size: 14px; }
+  .article-body p { margin: 0 0 22px; color: #4f5c53; font-size: 15px; line-height: 2.2; }
+  .closing { margin-top: 40px; color: var(--accent); font-size: 14px; }
+</style>

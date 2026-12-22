@@ -1,0 +1,29 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+---
+
+<SiteLayout title="读书，是一次安静的远行">
+  <article class="article">
+    <a class="back" href={`${import.meta.env.BASE_URL}blog/`}>← 返回文章列表</a>
+    <p class="eyebrow">阅读笔记 · 2026.12.10</p>
+    <h1>读书，是一次安静的远行</h1>
+    <p class="dek">合上书页的时候，房间还是原来的房间，但心里好像多了一扇窗。</p>
+    <div class="article-body">
+      <p>我喜欢在清晨读书。窗外还很安静，泡好的茶冒着一点热气，书页在手指间发出轻轻的声响。</p>
+      <p>读书有时像搭上了一班慢车。你不知道下一页会经过什么地方，却愿意跟着作者的目光，去看一座陌生的城市，或者一个人的内心。</p>
+      <p>最好的旅行不一定要走得很远。有时候，一段话就能让人重新看见熟悉的生活；一个故事，也能陪我们度过一个普通的下午。</p>
+      <p>所以我把读到的句子记下来。不是为了记住所有内容，只是想给那些曾经照亮过我的时刻，留一个位置。</p>
+    </div>
+    <p class="closing">愿你总能在书里遇见新风景。</p>
+  </article>
+</SiteLayout>
+
+<style>
+  .article { max-width: 680px; margin: 0 auto; padding-top: 54px; }
+  .back { color: var(--muted); font: 11px system-ui, sans-serif; }
+  .eyebrow { margin: 52px 0 13px; color: var(--accent); font: 11px system-ui, sans-serif; letter-spacing: .08em; }
+  h1 { margin: 0; font-size: clamp(30px, 5vw, 42px); font-weight: 500; line-height: 1.5; }
+  .dek { margin: 14px 0 35px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+  .article-body p { margin: 0 0 22px; color: #4f5c53; font-size: 15px; line-height: 2.2; }
+  .closing { margin-top: 40px; color: var(--accent); font-size: 14px; }
+</style>

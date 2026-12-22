@@ -1,0 +1,29 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+---
+
+<SiteLayout title="从一个小小的网站开始">
+  <article class="article">
+    <a class="back" href={`${import.meta.env.BASE_URL}blog/`}>← 返回文章列表</a>
+    <p class="eyebrow">代码与创造 · 2026.12.02</p>
+    <h1>从一个小小的网站开始</h1>
+    <p class="dek">把想法变成页面的过程很奇妙：好奇先行，耐心随后。</p>
+    <div class="article-body">
+      <p>我一直觉得，做一个网站听起来像件很大的事。直到开始学习 Astro，才发现第一步其实只是准备好一个文件夹，然后在里面写下第一行代码。</p>
+      <p>页面一点点出现的时候，会有一种很具体的快乐。一个标题、一段文字、一条链接，都在把脑海里的想法变成别人也能看见的东西。</p>
+      <p>当然，中间也会遇到错误。终端会告诉你哪里没对，浏览器会提醒你页面还可以更好。慢慢读懂这些提示之后，解决问题也成了创造的一部分。</p>
+      <p>这个博客就是从这样的好奇开始的。希望以后能继续加上新文章、新点子，也把学到的东西分享给刚刚起步的人。</p>
+    </div>
+    <p class="closing">开始得小一点，也很好。</p>
+  </article>
+</SiteLayout>
+
+<style>
+  .article { max-width: 680px; margin: 0 auto; padding-top: 54px; }
+  .back { color: var(--muted); font: 11px system-ui, sans-serif; }
+  .eyebrow { margin: 52px 0 13px; color: var(--accent); font: 11px system-ui, sans-serif; letter-spacing: .08em; }
+  h1 { margin: 0; font-size: clamp(30px, 5vw, 42px); font-weight: 500; line-height: 1.5; }
+  .dek { margin: 14px 0 35px; color: var(--muted); font-size: 14px; }
+  .article-body p { margin: 0 0 22px; color: #4f5c53; font-size: 15px; line-height: 2.2; }
+  .closing { margin-top: 40px; color: var(--accent); font-size: 14px; }
+</style>
