@@ -1,7 +1,7 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const posts = [
   { category: '软件与工具', date: '2026.12.18', title: 'MovieClaw｜一体化 AI 自托管影音服务器', excerpt: '一个整合播放、订阅、索引、字幕、元数据刮削和 AI 管理能力的自托管媒体平台。', href: `${base}blog/movieclaw-intro/`, number: '04' },
   { category: '生活手记', date: '2026.12.18', title: '给忙碌的日子留一小块空白', excerpt: '不是每段时间都需要被安排。偶尔慢下来，看看窗边的光，听一首完整的歌，也是一种认真生活。', href: `${base}blog/leave-some-space/`, number: '01' },

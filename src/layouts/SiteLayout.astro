@@ -1,6 +1,6 @@
 ---
 const { title = '慢慢写', description = '记录生活、阅读与代码。' } = Astro.props;
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const navItems = [
   { href: base, label: '首页' },

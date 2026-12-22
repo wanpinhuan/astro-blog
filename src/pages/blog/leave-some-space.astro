@@ -1,10 +1,12 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
 <SiteLayout title="给忙碌的日子留一小块空白">
   <article class="article">
-    <a class="back" href={`${import.meta.env.BASE_URL}blog/`}>← 返回文章列表</a>
+    <a class="back" href={`${base}blog/`}>← 返回文章列表</a>
     <p class="eyebrow">生活手记 · 2026.12.18</p>
     <h1>给忙碌的日子留一小块空白</h1>
     <p class="dek">有些时刻，不必被安排得满满当当。</p>
